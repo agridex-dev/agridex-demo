@@ -1,0 +1,16 @@
+{
+  "name": "agridex-demo-backend",
+  "version": "1.0.0",
+  "description": "Agridex demo backend: live seed counter over MQTT, pushed to the page (port 3002)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch-path=src --env-file-if-exists=.env.local src/server.js",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mqtt": "^5.10.0"
+  }
+}

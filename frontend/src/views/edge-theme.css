@@ -1,0 +1,940 @@
+/* Copied unchanged from agridex-edge/frontend/src/views/Operator/OperatorView.css so the demo
+   looks like the operator app. Demo-only styles live in Demo.css. */
+/* Make element sizes easier to control. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+/* ==============================
+   Complete operator page
+   ============================== */
+
+.operator-page {
+  --page-black: #050809;
+  --panel-black: rgba(9, 14, 16, 0.94);
+  --panel-light: rgba(15, 22, 23, 0.94);
+  --white: #f5f7f6;
+  --muted: #aab4af;
+  --green: #31d843;
+  --bright-green: #4bed5d;
+  --dark-green: #168624;
+  --red: #ff474d;
+  --yellow: #f4b400;
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--white);
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(31, 199, 39, 0.24),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(20, 131, 48, 0.17),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 30% 15%,
+      rgba(29, 89, 57, 0.14),
+      transparent 22rem
+    ),
+    linear-gradient(135deg, #030607, #080d0f);
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Add a faint dotted decoration like the login screen. */
+.operator-page::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+
+  background-image: radial-gradient(
+    circle,
+    rgba(49, 216, 67, 0.13) 1px,
+    transparent 1.5px
+  );
+
+  background-size: 25px 25px;
+  opacity: 0.17;
+}
+
+/* Keep the actual content above the background. */
+.operator-top-header,
+.operator-location-bar,
+.operator-content,
+.operator-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==============================
+   Header and title
+   ============================== */
+
+.operator-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  padding: 15px 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(4, 8, 9, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.operator-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Leaf logo copied from the login design. */
+.operator-logo {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  fill: var(--green);
+  filter: drop-shadow(0 0 8px rgba(49, 216, 67, 0.25));
+}
+
+.operator-logo-stem {
+  fill: none;
+  stroke: #061008;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.operator-brand-title {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+/* Keep the current AGRIDEX EDGE title. */
+.operator-agridex-text {
+  color: var(--white);
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+/* EDGE uses a different font as requested by your teammate. */
+.operator-edge-text {
+  color: var(--green);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 4px;
+}
+
+.operator-header-divider {
+  width: 1px;
+  height: 37px;
+  margin: 0 7px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.operator-view-name {
+  color: var(--white);
+  font-size: 23px;
+  white-space: nowrap;
+}
+
+/* ==============================
+   Connection information
+   ============================== */
+
+.operator-connection {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--white);
+  font-size: 15px;
+}
+
+.operator-demo-label {
+  margin-right: 10px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: var(--muted);
+  background: rgba(9, 15, 16, 0.9);
+}
+
+.operator-wifi-icon {
+  color: var(--green);
+  font-size: 24px;
+}
+
+/* ==============================
+   Field and tractor information
+   ============================== */
+
+.operator-location-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 11px 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--muted);
+  background: rgba(5, 10, 11, 0.74);
+  font-size: 14px;
+}
+
+.operator-location-bar div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.operator-location-bar strong {
+  color: var(--white);
+}
+
+/* ==============================
+   Main content
+   ============================== */
+
+.operator-content {
+  padding: 18px 20px 30px;
+}
+
+/* ==============================
+   Main operator alert
+   ============================== */
+
+.operator-alert {
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr) 310px;
+  align-items: center;
+  width: 100%;
+  min-height: 180px;
+  padding: 24px 24px;
+  overflow: hidden;
+  border: 1px solid;
+  border-radius: 16px;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Red remains reserved for the stop condition. */
+.operator-alert-stop {
+  border-color: rgba(255, 71, 77, 0.78);
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(181, 31, 38, 0.32),
+      transparent 38%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(58, 8, 12, 0.97),
+      rgba(16, 7, 9, 0.98)
+    );
+
+  box-shadow:
+    inset 8px 0 0 var(--red),
+    0 18px 45px rgba(0, 0, 0, 0.36);
+}
+
+/* Yellow is used for the adjust condition. */
+.operator-alert-adjust {
+  border-color: rgba(244, 180, 0, 0.75);
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(244, 180, 0, 0.22),
+      transparent 38%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(59, 43, 5, 0.97),
+      rgba(15, 12, 5, 0.98)
+    );
+
+  box-shadow:
+    inset 8px 0 0 var(--yellow),
+    0 18px 45px rgba(0, 0, 0, 0.36);
+}
+
+/* Green is used when all tubes are normal. */
+.operator-alert-normal {
+  border-color: rgba(49, 216, 67, 0.7);
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(49, 216, 67, 0.2),
+      transparent 38%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(7, 47, 18, 0.97),
+      rgba(6, 14, 9, 0.98)
+    );
+
+  box-shadow:
+    inset 8px 0 0 var(--green),
+    0 18px 45px rgba(0, 0, 0, 0.36);
+}
+
+/* Hold the triangle or check icon. */
+.operator-alert-icon {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+}
+
+.operator-warning-icon {
+  width: 88px;
+  height: 88px;
+  overflow: visible;
+}
+
+.operator-warning-triangle {
+  fill: #f6f7f7;
+  stroke: var(--red);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.operator-warning-line {
+  fill: none;
+  stroke: #8e1015;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.operator-warning-dot {
+  fill: #8e1015;
+}
+
+.operator-alert-adjust .operator-warning-triangle {
+  stroke: var(--yellow);
+}
+
+.operator-alert-adjust .operator-warning-line {
+  stroke: #6b4c00;
+}
+
+.operator-alert-adjust .operator-warning-dot {
+  fill: #6b4c00;
+}
+
+.operator-normal-check {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  color: #041006;
+  background: var(--green);
+  font-size: 48px;
+  font-weight: 900;
+  box-shadow: 0 0 18px rgba(49, 216, 67, 0.2);
+}
+
+.operator-alert-message h1 {
+  margin: 0 0 4px;
+  color: var(--white);
+  font-size: clamp(31px, 3.3vw, 50px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.05;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+}
+
+.operator-alert-message h2 {
+  margin: 0 0 7px;
+  color: #f0f3f1;
+  font-size: clamp(23px, 2.2vw, 32px);
+  line-height: 1.1;
+}
+
+.operator-alert-message p {
+  margin: 0;
+  color: #d4dad7;
+  font-size: clamp(16px, 1.4vw, 21px);
+}
+
+/* The button uses the login screen's shape. */
+.operator-acknowledge-button {
+  min-height: 70px;
+  padding: 16px;
+  border: 1px solid var(--red);
+  border-radius: 10px;
+  color: white;
+
+  background: linear-gradient(
+    180deg,
+    rgba(120, 18, 24, 0.9),
+    rgba(70, 9, 14, 0.94)
+  );
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+
+  transition:
+    transform 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.operator-acknowledge-button:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(157, 25, 32, 0.96),
+    rgba(91, 12, 17, 0.96)
+  );
+
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(255, 71, 77, 0.13);
+
+  transform: translateY(-1px);
+}
+
+.operator-acknowledge-button.acknowledged {
+  border-color: var(--green);
+  color: white;
+
+  background: linear-gradient(
+    180deg,
+    var(--green),
+    var(--dark-green)
+  );
+}
+
+/* ==============================
+   Tube heading
+   ============================== */
+
+.operator-tubes-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  padding: 30px 4px 12px;
+}
+
+.operator-tubes-heading h2 {
+  margin: 0;
+  color: var(--white);
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.operator-tubes-heading p {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.operator-tubes-heading p span {
+  color: var(--green);
+}
+
+/* ==============================
+   Tube cards
+   ============================== */
+
+.operator-tube-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.operator-tube-card {
+  min-height: 260px;
+  padding: 16px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  text-align: center;
+
+  background: linear-gradient(
+    145deg,
+    rgba(13, 20, 21, 0.97),
+    rgba(5, 10, 11, 0.98)
+  );
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.operator-tube-card:hover {
+  transform: translateY(-2px);
+}
+
+.operator-tube-card h3 {
+  margin: 0 0 15px;
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.operator-tube-normal {
+  border-color: rgba(49, 216, 67, 0.46);
+}
+
+.operator-tube-normal:hover {
+  border-color: var(--green);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.38),
+    0 0 20px rgba(49, 216, 67, 0.08);
+}
+
+.operator-tube-adjust {
+  border-color: rgba(244, 180, 0, 0.82);
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(244, 180, 0, 0.14),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(36, 29, 7, 0.98),
+      rgba(10, 9, 5, 0.98)
+    );
+}
+
+.operator-tube-stop {
+  border: 2px solid var(--red);
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(255, 71, 77, 0.2),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(50, 8, 12, 0.98),
+      rgba(13, 5, 7, 0.98)
+    );
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(255, 71, 77, 0.09);
+}
+
+/* Draw the planter tubes with CSS. */
+.operator-tube-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 123px;
+}
+
+.operator-tube-opening {
+  width: 42px;
+  height: 12px;
+  border: 4px solid var(--green);
+  border-radius: 50%;
+}
+
+.operator-tube-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 37px;
+  height: 101px;
+  margin-top: -4px;
+  padding-bottom: 12px;
+  border: 4px solid var(--green);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+}
+
+.operator-tube-stop .operator-tube-opening,
+.operator-tube-stop .operator-tube-body {
+  border-color: var(--red);
+}
+
+.operator-tube-adjust .operator-tube-opening,
+.operator-tube-adjust .operator-tube-body {
+  border-color: var(--yellow);
+}
+
+.operator-seed-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 7px rgba(49, 216, 67, 0.45);
+}
+
+.operator-tube-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.operator-result-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #041006;
+  background: var(--green);
+  font-size: 23px;
+  font-weight: 900;
+  box-shadow: 0 0 12px rgba(49, 216, 67, 0.2);
+}
+
+.operator-tube-stop .operator-result-icon {
+  color: white;
+  background: var(--red);
+}
+
+.operator-tube-adjust .operator-result-icon {
+  color: #2b2100;
+  background: var(--yellow);
+}
+
+/* ==============================
+   Metric cards
+   ============================== */
+
+.operator-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.operator-metric-card {
+  display: flex;
+  align-items: center;
+  min-height: 102px;
+  padding: 18px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 13px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(13, 20, 21, 0.95),
+    rgba(5, 10, 11, 0.96)
+  );
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.operator-metric-icon {
+  min-width: 65px;
+  color: var(--green);
+  font-size: 45px;
+}
+
+.operator-metric-card p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.operator-metric-card strong {
+  color: var(--white);
+  font-size: clamp(24px, 2.3vw, 34px);
+  white-space: nowrap;
+}
+
+/* ==============================
+   Footer
+   ============================== */
+
+.operator-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 65px;
+  padding: 11px 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(4, 9, 10, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.operator-update {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.operator-update-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px rgba(49, 216, 67, 0.45);
+}
+
+.operator-session-button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  color: var(--white);
+  background: rgba(8, 14, 15, 0.92);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.operator-session-button:hover {
+  border-color: var(--green);
+  background: rgba(13, 25, 18, 0.96);
+}
+
+.operator-session-button span {
+  color: var(--green);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ==============================
+   Tablet layout
+   ============================== */
+
+@media (max-width: 1100px) {
+  .operator-alert {
+    grid-template-columns: 105px 1fr;
+  }
+
+  .operator-acknowledge-button {
+    grid-column: 1 / -1;
+    min-height: 60px;
+    margin-top: 18px;
+  }
+
+  .operator-tube-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .operator-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   Phone layout
+   ============================== */
+
+@media (max-width: 700px) {
+  .operator-top-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .operator-brand {
+    gap: 8px;
+  }
+
+  .operator-logo {
+    width: 39px;
+    height: 39px;
+  }
+
+  .operator-brand-title {
+    gap: 5px;
+  }
+
+  .operator-agridex-text {
+    font-size: 21px;
+  }
+
+  .operator-edge-text {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  .operator-header-divider {
+    height: 30px;
+    margin: 0 2px;
+  }
+
+  .operator-view-name {
+    font-size: 17px;
+  }
+
+  .operator-demo-label {
+    display: none;
+  }
+
+  .operator-location-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px 16px;
+  }
+
+  .operator-content {
+    padding: 15px 11px 25px;
+  }
+
+  .operator-alert {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 23px 16px;
+    text-align: center;
+  }
+
+  .operator-alert-message h1 {
+    font-size: 29px;
+  }
+
+  .operator-alert-message h2 {
+    font-size: 23px;
+  }
+
+  .operator-alert-message p {
+    font-size: 16px;
+  }
+
+  .operator-acknowledge-button {
+    width: 100%;
+    margin: 0;
+  }
+
+  .operator-tubes-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .operator-tubes-heading h2 {
+    font-size: 26px;
+  }
+
+  .operator-tube-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .operator-tube-card {
+    min-height: 255px;
+  }
+
+  .operator-metric-card {
+    padding: 18px;
+  }
+
+  .operator-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    padding: 18px;
+  }
+
+  .operator-session-button {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+/* One tube card per row on very small phones. */
+@media (max-width: 430px) {
+  .operator-brand {
+    flex-wrap: wrap;
+  }
+
+  .operator-header-divider,
+  .operator-view-name {
+    display: none;
+  }
+
+  .operator-tube-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Green circle around the leaf logo. */
+.operator-logo-circle {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border: 1px solid #31d843;
+  border-radius: 50%;
+  background: rgba(49, 216, 67, 0.12);
+}
+
+.operator-logo-circle .operator-logo {
+  width: 44px;
+  height: 44px;
+  fill: #31d843;
+  filter: none;
+}
+
+/* Smaller logo on phones. */
+@media (max-width: 700px) {
+  .operator-logo-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .operator-logo-circle .operator-logo {
+    width: 34px;
+    height: 34px;
+  }
+}

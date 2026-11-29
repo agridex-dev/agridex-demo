@@ -1,0 +1,23 @@
+# =============================================================
+# .gitattributes — line endings
+# Every text file is stored AND checked out with LF (Unix) line
+# endings, even on Windows. The Pi runs Linux: a Windows CRLF in a
+# .sh file breaks it ("/bin/bash^M: bad interpreter").
+# =============================================================
+
+# Git decides text vs binary on its own; text always gets LF.
+* text=auto eol=lf
+
+# Binary: never convert. (text=auto usually detects these anyway;
+# listing them removes the guesswork.)
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.webp   binary
+*.pdf    binary
+*.woff   binary
+*.woff2  binary
+*.db     binary
+*.sqlite binary

@@ -1,0 +1,11 @@
+# Dev broker. Start it with:
+#   docker compose -f docker/docker-compose.yml up mosquitto
+# On the Pi, use mosquitto from apt instead (same settings).
+name: agridex-demo  # its own compose project, so it never replaces agridex-edge's broker container
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro

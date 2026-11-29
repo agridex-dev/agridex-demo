@@ -1,0 +1,63 @@
+# =============================================================
+# agridex-demo .gitignore
+# Rule of thumb: commit the LIST (package.json, the scripts' *.py.lock files),
+# ignore the FOLDER that gets rebuilt from it.
+# =============================================================
+
+# ---------- Secrets ----------
+# Real keys (Supabase, etc.) never go in git.
+# .env.example (no real values) IS committed so teammates know what to set.
+.env
+.env.*
+!.env.example
+
+# ---------- Node (frontend/, backend/) ----------
+# Rebuilt by `npm install` from package.json.
+node_modules/
+# Build output, rebuilt by `npm run build`.
+dist/
+build/
+.vite/
+# Logs npm writes when something fails.
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Python (workers/) ----------
+# Virtual environments. (uv keeps the workers' environments in its own cache.)
+.venv/
+venv/
+# Compiled Python cache files, recreated automatically.
+__pycache__/
+*.py[cod]
+# Test / tooling caches.
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- Local data (SQLite on the Pi / dev machine) ----------
+# Real telemetry data, not code. The SCHEMA lives in database/ as .sql files.
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- Editors ----------
+# Personal editor settings. (Remove the .vscode/ line if the team later
+# decides to share VS Code settings in the repo.)
+.vscode/
+.idea/
+*.swp
+
+# ---------- Operating system junk ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier

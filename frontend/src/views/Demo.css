@@ -1,0 +1,239 @@
+/* Demo-only styles. Colors and card styles come from edge-theme.css (agridex-edge). */
+
+/* Status chips: same as agridex-edge's OperatorWorkflow.css. */
+.operator-status-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font: 600 13px Arial, sans-serif; }
+.operator-status-bar li { display: flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: var(--white); background: rgba(9,15,16,.9); }
+.operator-status-bar span { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.operator-status-bar li[data-state="ok"] span { background: var(--green); }
+.operator-status-bar li[data-state="warn"] span { background: var(--yellow); }
+.operator-status-bar li[data-state="bad"] span { background: var(--red); }
+.operator-status-bar li[data-state="bad"] { border-color: rgba(255,71,77,.5); }
+.workflow-muted { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+/* ==============================
+   The big counter
+   ============================== */
+
+.demo-counter {
+  grid-template-columns: 140px minmax(0, 1fr) 220px;
+  gap: 24px;
+  min-height: 340px;
+}
+
+.demo-counter-main {
+  text-align: center;
+}
+
+.demo-counter-label,
+.demo-last-drop p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.demo-count {
+  display: block;
+  color: var(--white);
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: clamp(120px, 16vw, 230px);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+  animation: demo-pop 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.demo-counter[data-counting="true"] .demo-count {
+  color: var(--bright-green);
+  text-shadow: 0 0 40px rgba(75, 237, 93, 0.35);
+}
+
+.demo-counter .operator-alert-message h2 {
+  margin: 6px 0 4px;
+}
+
+@keyframes demo-pop {
+  0% { transform: scale(0.82); }
+  100% { transform: scale(1); }
+}
+
+.demo-last-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 180px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(5, 10, 11, 0.6);
+}
+
+.demo-last-drop strong {
+  color: var(--green);
+  font-size: 64px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.demo-last-drop span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ==============================
+   The tube with falling seeds
+   ============================== */
+
+.demo-tube {
+  height: 230px;
+  justify-content: center;
+}
+
+.demo-tube .operator-tube-opening {
+  width: 70px;
+  height: 18px;
+}
+
+.demo-tube-body {
+  position: relative;
+  width: 60px;
+  height: 190px;
+  overflow: hidden;
+}
+
+.demo-falling {
+  position: absolute;
+  inset: 0;
+}
+
+.demo-falling-seed {
+  position: absolute;
+  top: -12px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5px;
+  opacity: 0;
+  animation: demo-fall 700ms ease-in forwards;
+}
+
+@keyframes demo-fall {
+  0% { transform: translateY(0); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(200px); opacity: 0; }
+}
+
+/* ==============================
+   Metrics and location
+   ============================== */
+
+.demo-unit {
+  color: var(--muted);
+  font-size: 0.5em;
+  font-weight: 400;
+}
+
+.demo-section-heading {
+  padding-top: 26px;
+}
+
+.demo-location-card {
+  align-items: flex-start;
+}
+
+.demo-location-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, auto));
+  gap: 12px 40px;
+  margin: 0;
+}
+
+.demo-location-list dt {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.demo-location-list dd {
+  margin: 0;
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-location-card p.workflow-muted {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.demo-location code {
+  color: var(--white);
+}
+
+/* ==============================
+   Footer
+   ============================== */
+
+.operator-update-dot[data-link="lost"] { background: var(--red); box-shadow: 0 0 12px rgba(255, 71, 77, 0.45); }
+.operator-update-dot[data-link="connecting"] { background: var(--yellow); box-shadow: none; }
+.operator-session-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.operator-session-button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* ==============================
+   Tablet and phone
+   ============================== */
+
+@media (max-width: 1100px) {
+  .demo-counter {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .demo-last-drop {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    min-height: 0;
+    gap: 18px;
+  }
+
+  .demo-last-drop strong {
+    font-size: 40px;
+  }
+
+  .demo-location-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .demo-tube {
+    height: 150px;
+  }
+
+  .demo-tube-body {
+    height: 120px;
+  }
+
+  .demo-count {
+    font-size: 120px;
+  }
+
+  .demo-last-drop {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-count,
+  .demo-falling-seed {
+    animation: none;
+  }
+}
