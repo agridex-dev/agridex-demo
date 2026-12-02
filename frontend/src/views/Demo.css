@@ -180,6 +180,130 @@
 }
 
 /* ==============================
+   Track map (TrackPlot.jsx). No card: the grid sits on the page and fades at its edges.
+   Sizes inside the SVG are in meters; line widths are screen pixels (non-scaling-stroke),
+   so they stay crisp at any zoom.
+   ============================== */
+
+.demo-track-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.demo-track-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1; /* same as VIEW_ASPECT in trackMath.js */
+  overflow: visible;
+}
+
+.demo-track-map line,
+.demo-track-map path,
+.demo-track-map circle,
+.demo-track-map polygon {
+  vector-effect: non-scaling-stroke;
+}
+
+.demo-track-grid line { stroke: rgba(255, 255, 255, 0.09); stroke-width: 1; }
+.demo-track-scale line { stroke: rgba(170, 180, 175, 0.7); stroke-width: 2; stroke-linecap: round; }
+.demo-track-map text { fill: var(--muted); font-family: Arial, sans-serif; font-weight: 700; }
+.demo-track-start { fill: none; stroke: rgba(170, 180, 175, 0.6); stroke-width: 1.5; }
+
+.demo-track-path path { fill: none; stroke: var(--white); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.demo-track-path .demo-track-path-glow { stroke: rgba(75, 237, 93, 0.12); stroke-width: 12; }
+
+/* Seed drops: fade smoothly between updates (4 per second) as they age. */
+.demo-track-drop { transition: opacity 300ms linear; }
+.demo-track-drop text { fill: var(--bright-green); }
+.demo-track-drop-disc { stroke: rgba(75, 237, 93, 0.35); stroke-width: 1; }
+.demo-track-drop-center { fill: #c8ffd0; }
+
+.demo-track-drop-land {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: demo-drop-land 650ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes demo-drop-land {
+  0% { transform: scale(0); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.demo-track-ripples circle {
+  fill: none;
+  stroke: rgba(143, 247, 155, 0.8);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: demo-ripple 1400ms ease-out forwards;
+}
+
+.demo-track-ripples circle:nth-child(2) { animation-delay: 350ms; }
+
+@keyframes demo-ripple {
+  0% { transform: scale(0.5); opacity: 0.9; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* You are here: an orange tractor (or an orange dot when stopped) with a slow breathing glow. */
+.demo-track-pin-mark { fill: #ff8a1f; stroke: rgba(5, 8, 9, 0.6); stroke-width: 1.5; filter: drop-shadow(0 0 5px rgba(255, 138, 31, 0.8)); }
+.demo-track-pin[data-live="false"] .demo-track-pin-mark { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; filter: none; }
+
+.demo-tractor { filter: drop-shadow(0 0 4px rgba(255, 138, 31, 0.85)) drop-shadow(0 0 10px rgba(255, 138, 31, 0.4)); }
+.demo-tractor-body { fill: #ff8a1f; stroke: rgba(5, 8, 9, 0.55); stroke-width: 1; }
+.demo-tractor-roof { fill: #ffc27a; }
+.demo-tractor-wheel { fill: #1f2425; stroke: rgba(255, 170, 90, 0.7); stroke-width: 1; }
+.demo-tractor-axle { stroke: #1f2425; stroke-width: 2; }
+
+.demo-track-pin-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: demo-breathe 2400ms ease-in-out infinite;
+}
+
+@keyframes demo-breathe {
+  0%, 100% { transform: scale(0.8); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.demo-track-card .demo-track-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo-track-legend span { display: flex; align-items: center; gap: 8px; }
+.demo-track-legend i { display: inline-block; }
+.demo-key-drop {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(75, 237, 93, 0.35);
+  border-radius: 50%;
+  /* Same as a drop on the map: bright center dot, see-through body, soft edge. */
+  background:
+    radial-gradient(circle, #c8ffd0 0 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(143, 247, 155, 0.5) 0%, rgba(75, 237, 93, 0.26) 55%, rgba(49, 216, 67, 0.06) 100%);
+}
+.demo-key-tractor { width: 14px; height: 18px; overflow: visible; }
+.demo-key-tractor .demo-tractor { filter: drop-shadow(0 0 3px rgba(255, 138, 31, 0.7)); }
+.demo-key-path { width: 22px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(245, 247, 246, 0.15), var(--white)); }
+
+.demo-track-card p.demo-track-empty,
+.demo-track-card p.demo-track-note {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ==============================
    Footer
    ============================== */
 
@@ -235,5 +359,14 @@
   .demo-count,
   .demo-falling-seed {
     animation: none;
+  }
+
+  .demo-track-drop-land,
+  .demo-track-pin-glow {
+    animation: none;
+  }
+
+  .demo-track-ripples {
+    display: none;
   }
 }
