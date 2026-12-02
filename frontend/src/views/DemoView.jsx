@@ -1,5 +1,6 @@
 import Logo from "../logo/Logo";
 import { useLiveCounter } from "../hooks/useLiveCounter";
+import TrackPlot from "./TrackPlot";
 import "./edge-theme.css";
 import "./Demo.css";
 
@@ -211,6 +212,7 @@ export default function DemoView() {
         </section>
 
         <LocationCard gps={snapshot?.gps} />
+        <TrackPlot track={snapshot?.track} gps={snapshot?.gps} serverTime={snapshot?.serverTime} />
       </div>
 
       <footer className="operator-footer">

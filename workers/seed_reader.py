@@ -115,12 +115,17 @@ class GpioCounter:
             device.close()
 
 
+# Seconds between simulated drops per row. 5 s (avg 0.3 seeds/s per row) is 40% fewer seeds
+# than agridex-edge and sql/scripts/simulate_hardware.sh, which use 3 s (0.5 seeds/s).
+SIM_DROP_EVERY_S = 5
+
+
 class SimulatedCounter:
-    """Each row drops 1-2 seeds every 3 s, like sql/scripts/simulate_hardware.sh."""
+    """Each row drops 1-2 seeds every SIM_DROP_EVERY_S seconds."""
 
     def __init__(self, rows: int):
         now = time.monotonic()
-        self._next_drop = {row: now + random.uniform(0, 3) for row in range(1, rows + 1)}
+        self._next_drop = {row: now + random.uniform(0, SIM_DROP_EVERY_S) for row in range(1, rows + 1)}
 
     def take(self) -> dict[int, int]:
         now = time.monotonic()
@@ -129,7 +134,7 @@ class SimulatedCounter:
             counts[row] = 0
             if now >= due:
                 counts[row] = random.randint(1, 2)
-                self._next_drop[row] = due + 3
+                self._next_drop[row] = due + SIM_DROP_EVERY_S
         return counts
 
     def close(self) -> None:
