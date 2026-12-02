@@ -97,6 +97,10 @@ it walks to see them land on the track map.
 
 ## Run it on the Pi
 
+**For the expo setup** (from GitHub, starts at every boot, phones on the Pi's WiFi see the
+demo pop up), follow the guide in [pi/README.md](pi/README.md). The steps below are for
+trying things out by hand.
+
 Wiring is the same as agridex-edge's bench sensor (README §10 there): 3.3 V via a ~10 kΩ
 resistor to the signal line, ground on physical pin 9, signal on physical pin 11 = **GPIO 17**.
 
@@ -145,7 +149,7 @@ The readers take the same settings as in edge (`SEED_PINS`, `SEED_PULL`, `INTERV
 | MQTT subscriber (seed + GPS) feeding the counter | Done, tested end to end with `drop_seeds.py` |
 | Live page in the edge style, pushed over SSE | Done, checked at desktop and phone width |
 | Bench run on the Pi with the real sensor | **Next** |
-| Serve the built page from the Pi (nginx or `vite preview`) and start everything at boot (systemd) | Next |
+| Serve the built page from the Pi (nginx) and start everything at boot (systemd), captive-portal pop-up on the Pi's WiFi | Guide in `pi/README.md` (Billie, 2026-12-01); **not yet done on the Pi** |
 | GPS track map (offline, plain SVG) | Done, tested with the simulator (Billie, 2026-12-01) |
 | GPS on the Pi with the Adafruit Ultimate GPS HAT | **Next** (setup below) |
 
