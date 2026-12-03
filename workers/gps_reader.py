@@ -40,14 +40,17 @@ def read_serial(client, port: str, baud: int) -> None:
         while True:
             line = gps.readline().decode("ascii", errors="replace").strip()
             try:
-                sentence = pynmea2.parse(line)
+                sentence = pynmea2.parse(line, check=True)  # needs a valid checksum: drops cut-off lines
             except pynmea2.ParseError:
                 continue
 
-            if sentence.sentence_type == "RMC":
+            # The MTK3339 on the Adafruit HAT also sends proprietary sentences ($PMTK... at
+            # power-on, $PGTOP antenna status). pynmea2 gives them no sentence_type: skip them.
+            kind = getattr(sentence, "sentence_type", None)
+            if kind == "RMC":
                 speed_mps = sentence.spd_over_grnd * KNOTS_TO_MPS if sentence.spd_over_grnd is not None else None
                 heading_deg = sentence.true_course
-            elif sentence.sentence_type == "GGA":
+            elif kind == "GGA":
                 quality = int(sentence.gps_qual or 0)
                 has_fix = quality > 0
                 publish(client, GPS_TOPIC, gps_payload(
